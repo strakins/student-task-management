@@ -63,7 +63,60 @@
         </section>
         <section id="add-task" class="view" hidden>
             <h3 class="section-heading">Add New Task</h3>
-            <p>Fill the Task Form to Add new Task</p>
+            <p class="section-description">Fill the Task Form to Add new Task</p>
+            <form id="task-form" class="panel task-form" novalidate>
+                <input type="hidden" id="task-id">
+
+                <div class="form-group">
+                    <label for="task-title">Task title <span class="required">*</span></label>
+                    <input type="text" id="task-title" maxlength="80" placeholder="e.g. Complete HTML assignment">
+                </div>
+
+                <div class="form-group">
+                    <label for="task-description">Task description</label>
+                    <textarea id="task-description" rows="3" maxlength="300" placeholder="Short details about the task"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="task-course">Course or subject <span class="required">*</span></label>
+                        <input type="text" id="task-course" maxlength="60" placeholder="e.g. Web Development">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-due">Due date <span class="required">*</span></label>
+                        <input type="date" id="task-due">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="task-priority">Priority <span class="required">*</span></label>
+                        <select id="task-priority">
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-category">Category <span class="required">*</span></label>
+                        <select id="task-category">
+                        <option value="Assignments">Assignments</option>
+                        <option value="Projects">Projects</option>
+                        <option value="Examinations">Examinations</option>
+                        <option value="Personal activities">Personal activities</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p class="form-error" id="form-error" role="alert"></p>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="submit-btn">Add Task</button>
+                    <button type="button" class="btn btn-secondary" id="cancel-btn" hidden>Cancel editing</button>
+                </div>
+            </form>
 
             
         </section>

@@ -29,9 +29,6 @@ nav {
     color: white;
 }
 
-
-/* Navigation active state */
-
 .nav-item {
     color: rgb(60, 35, 90);
 }
@@ -41,12 +38,9 @@ nav {
     color: white;
 }
 
-/* View management */
-
 .view[hidden] {
     display: none !important;
 }
-
 
 main {
     height: 700px;
@@ -59,6 +53,9 @@ main {
     padding-bottom: 16px;
 }
 
+.section-description {
+    
+}
 .stats-grid {
     display: flex;
     gap: 10px;
@@ -84,7 +81,7 @@ main {
 }
 
 .stat-total {
-    background-color: rgb(30, 30, 73);
+    background-color: rgb(92, 92, 193);
 }
 
 .stat-completed {
@@ -203,6 +200,78 @@ main {
     background: #fadbd8; 
     color: #922b21; 
 }
+.panel {
+  background: rgb(185, 185, 237);
+  border: 1px solid black;
+  border-radius: 12px;
+  box-shadow: 0 5px 12px rgba(10, 14, 21, 0.08);    
+  padding: 1rem;
+}
+
+.btn {
+  padding: 0.6rem 1.1rem;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: rgb(96, 96, 243);
+  color: white;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+  width: 100%;
+}
+
+label { 
+    font-weight: 600; 
+    font-size: 0.9rem; 
+}
+.required { 
+    color: red; 
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid gray;
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible {
+  outline: 3px solid rgba(31, 78, 140, 0.35);
+  outline-offset: 1px;
+}
+
+.form-row { 
+    display: flex; 
+    gap: 10px;
+}
+
+.form-error {
+  color: red;
+  font-weight: 600;
+  min-height: 1.4em;
+  margin: 0 0 0.75rem;
+}
+
+.form-actions { 
+    display: flex; 
+    gap: 0.75rem; 
+    flex-wrap: wrap; 
+}
+
 
 
 footer {
