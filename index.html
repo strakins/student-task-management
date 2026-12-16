@@ -40,9 +40,17 @@
              </div>
 
             <div class="dashboard-columns">
+               
                 <section class="recently-added">
                     <h3 id="recent-title">Recently added tasks</h3>
-                    <p class="empty-message" id="recent-empty" hidden>No tasks yet. Use "Add Task" to create your first one.</p>
+
+                    <ul class="recent-list" id="recent-list">
+                        <!-- JavaScript will populate tasks here -->
+                    </ul>
+
+                    <p class="empty-message" id="recent-empty" hidden>
+                        No tasks yet. Use "Add Task" to create your first one.
+                    </p>
                 </section>
 
                 <section class="category">
@@ -129,7 +137,7 @@
         <section id="all-task" class="view" hidden>
             <h3 class="section-heading">All Tasks</h3>
             <p class="section-description">See and Edit All Tasks Created here</p>
-             <div class="panel toolbar">
+            <div class="panel toolbar">
                 <div class="form-group toolbar-search">
                     <label for="search-input">Search</label>
                     <input type="search" id="search-input" placeholder="Search title, course or description">
