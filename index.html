@@ -11,14 +11,14 @@
     <nav>
         <h1>Student Task Manager</h1>
         <div class="nav-items">
-            <a  href="">Dashboard</a>
-            <a href="">Add Task</a>
-            <a href="">See All Task</a>
+            <a class="nav-item active" data-view="dashboard" href="">Dashboard</a>
+            <a class="nav-item" data-view="add-task" href="">Add Task</a>
+            <a class="nav-item" data-view="all-task" href="">See All Task</a>
         </div>
     </nav>
     <main class="container">
-        <section>
-            <h3 class="section-heading">Dashboard</h3>
+        <section id="dashboard" class="view" hidden>
+            <h3 class="section-heading" >Dashboard</h3>
             <!-- <p>Details Overview of All Created Tasks</p> -->
              <div class="stats-grid">
                 <article class="stat-card stat-total">
@@ -61,16 +61,16 @@
                 </section>
             </div>
         </section>
-        <!-- <section>
+        <section id="add-task" class="view" hidden>
             <h3 class="section-heading">Add New Task</h3>
             <p>Fill the Task Form to Add new Task</p>
 
             
         </section>
-        <section>
+        <section id="all-task" class="view" hidden>
             <h3 class="section-heading">All Tasks</h3>
             <p>See and Edit All Tasks Created here</p>
-        </section> -->
+        </section>
     </main>
 
     <footer>

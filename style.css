@@ -29,6 +29,25 @@ nav {
     color: white;
 }
 
+
+/* Navigation active state */
+
+.nav-item {
+    color: rgb(60, 35, 90);
+}
+
+.nav-item.active {
+    background-color: rgb(30, 30, 73);
+    color: white;
+}
+
+/* View management */
+
+.view[hidden] {
+    display: none !important;
+}
+
+
 main {
     height: 700px;
     width: 100%;
@@ -90,6 +109,7 @@ main {
     width: 65%;
     padding: 12px;
     box-shadow: 0 5px 12px rgba(10, 14, 21, 0.08);
+    border-radius: 12px;
 }
 
 .category {
@@ -98,6 +118,7 @@ main {
     margin-left: 20px;
     padding: 12px;
     box-shadow: 0 5px 12px rgba(10, 14, 21, 0.08);    
+    border-radius: 12px;
 }
 
 .recent-list,
