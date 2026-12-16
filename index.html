@@ -18,17 +18,59 @@
     </nav>
     <main class="container">
         <section>
-            <h3>Dashboard</h3>
-            <p>Details Overview of All Created Tasks</p>
+            <h3 class="section-heading">Dashboard</h3>
+            <!-- <p>Details Overview of All Created Tasks</p> -->
+             <div class="stats-grid">
+                <article class="stat-card stat-total">
+                    <p class="stat-label">Total tasks</p>
+                    <p class="stat-number" id="stat-total">0</p>
+                </article>
+                <article class="stat-card stat-pending">
+                    <p class="stat-label">Pending tasks</p>
+                    <p class="stat-number" id="stat-pending">0</p>
+                </article>
+                <article class="stat-card stat-completed">
+                    <p class="stat-label">Completed tasks</p>
+                    <p class="stat-number" id="stat-completed">0</p>
+                </article>
+                <article class="stat-card stat-overdue">
+                    <p class="stat-label">Overdue tasks</p>
+                    <p class="stat-number" id="stat-overdue">0</p>
+                </article>
+             </div>
+
+            <div class="dashboard-columns">
+                <section class="recently-added">
+                    <h3 id="recent-title">Recently added tasks</h3>
+                    <ul class="recent-list" id="recent-list">
+                        <li><div><div class="recent-title">Sample task</div><div class="recent-meta">Web Development &middot; Due 14 Dec 2026</div></div><span class="badge badge-pending">Pending</span></li>
+                    </ul>
+                    <ul class="recent-list" id="recent-list">
+                        <li><div><div class="recent-title">Sample task</div><div class="recent-meta">Web Development &middot; Due 16 Dec 2026</div></div><span class="badge badge-completed">Done</span></li>
+                    </ul>
+                    <p class="empty-message" id="recent-empty" hidden>No tasks yet. Use "Add Task" to create your first one.</p>
+                </section>
+
+                <section class="category">
+                    <h3 id="category-title">Tasks by category</h3>
+                    <ul class="category-list" id="category-summary">
+                        <li><span>Assignments</span><span class="category-count">1</span></li>
+                        <li><span>Projects</span><span class="category-count">0</span></li>
+                        <li><span>Tasks</span><span class="category-count">3</span></li>
+                    </ul>
+                </section>
+            </div>
         </section>
-        <section>
-            <h3>Add New Task</h3>
+        <!-- <section>
+            <h3 class="section-heading">Add New Task</h3>
             <p>Fill the Task Form to Add new Task</p>
+
+            
         </section>
         <section>
-            <h3>All Tasks</h3>
+            <h3 class="section-heading">All Tasks</h3>
             <p>See and Edit All Tasks Created here</p>
-        </section>
+        </section> -->
     </main>
 
     <footer>
