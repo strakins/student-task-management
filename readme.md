@@ -21,8 +21,7 @@ The main goal is to provide students with a straightforward way to:
 3.  Review task progress from a dashboard.
 4.  Find tasks quickly using search and filters.
 5.  Edit task details when plans or requirements change.
-6.  Keep task information between visits without needing a server or
-    database.
+
 
 The application separates these activities into three views:
 **Dashboard**, **Add Task** and **See All Tasks**.
@@ -50,8 +49,7 @@ The application separates these activities into three views:
                                       after a refresh.
   -----------------------------------------------------------------------
 
-No front-end framework or build process is required for the basic
-version.
+
 
 ## 3. Project structure
 
@@ -72,8 +70,7 @@ student-task-manager/
 -   **`README.md`** -- explains the project, its functionality and how
     the main operations work.
 
-The names above are the suggested structure. If the actual files use
-different names or directories, the paths in the HTML should match them.
+
 
 ------------------------------------------------------------------------
 
@@ -93,9 +90,6 @@ displays:
 -   Recently added tasks
 -   Counts for each task category
 
-The dashboard is a summary of the saved task records. JavaScript reads
-the task collection, calculates the relevant totals and updates the
-corresponding HTML elements.
 
 ### Add Task
 
@@ -107,21 +101,6 @@ existing task for editing.
 This view displays the task collection and provides search and filter
 controls for locating particular tasks.
 
-### How navigation works in JavaScript
-
-Each navigation link has a `data-view` attribute, while each page
-section has a matching view identifier. The JavaScript navigation
-handler:
-
-1.  Listens for a click on a navigation link.
-2.  Reads the link's `data-view` value.
-3.  Prevents the browser from following the link's default destination.
-4.  Hides the other sections.
-5.  Shows the section whose identifier matches the selected view.
-6.  Updates the active navigation styling.
-
-This allows the user to move between the three sections without loading
-a separate HTML page.
 
 ------------------------------------------------------------------------
 
@@ -178,9 +157,6 @@ A representative task object has this shape:
 }
 ```
 
-This is an illustrative example of the data structure. The exact
-ID-generation method and property names should match the implementation
-in `index.js`.
 
 ------------------------------------------------------------------------
 
@@ -278,7 +254,7 @@ identifier of the task currently being edited.
 
 The edit workflow is:
 
-1.  The user selects the Edit control on a task.
+1.  The user selects the Edit control on a task in All Tasks Page.
 2.  JavaScript identifies the selected task using its unique ID.
 3.  The script changes the application to the Add Task view.
 4.  The existing task values are placed into their corresponding form
@@ -480,184 +456,3 @@ Date comparisons should use a consistent local-calendar-date approach.
 This avoids treating a task as overdue too early or too late because of
 UTC timezone conversion.
 
-------------------------------------------------------------------------
-
-## 10. Responsive design
-
-The CSS is designed to make the application usable at different viewport
-widths.
-
-### Desktop
-
--   Summary cards can display in multiple columns.
--   Dashboard panels can sit side by side.
--   Search and filter controls can share a row.
--   Form fields can appear in paired columns.
-
-### Tablet
-
--   Summary cards reduce to fewer columns.
--   Dashboard panels can stack.
--   Search and filter controls wrap into additional rows.
--   Spacing is adjusted to suit the available width.
-
-### Mobile
-
--   Navigation and page content fit narrow screens.
--   Summary cards and dashboard panels use a compact layout.
--   Form fields stack vertically.
--   Search and filter controls use the available width.
--   Task text can wrap instead of forcing horizontal overflow.
-
-The page uses flexible widths, Grid/Flexbox and responsive breakpoints
-rather than relying on a fixed page height or fixed-width content. The
-document can therefore grow as more tasks are displayed.
-
-------------------------------------------------------------------------
-
-## 11. Running the project
-
-The basic application does not require a package installation or
-compilation step.
-
-1.  Keep `index.html`, `style.css` and `index.js` in the project
-    directory.
-2.  Confirm that `index.html` references the correct CSS and JavaScript
-    paths.
-3.  Open `index.html` in a modern browser, or use a local development
-    server.
-4.  Add a sample task.
-5.  Confirm that it appears in the All Tasks view and dashboard.
-6.  Edit the task and submit the changes.
-7.  Refresh the browser and confirm that the saved task remains.
-
-------------------------------------------------------------------------
-
-## 12. Testing checklist
-
-### Navigation and layout
-
--   [ ] Dashboard, Add Task and See All Tasks navigation works.
--   [ ] The active navigation item is visually identified.
--   [ ] The layout works at desktop, tablet and mobile widths.
--   [ ] Long task titles and descriptions wrap without breaking the
-    page.
-
-### Adding tasks
-
--   [ ] A valid task can be submitted.
--   [ ] A new task receives a unique ID.
--   [ ] Empty or invalid required fields show a validation message.
--   [ ] The form resets after a successful save.
--   [ ] The new task appears in the task list and dashboard.
-
-### Editing and updating tasks
-
--   [ ] Selecting Edit loads the correct task into the form.
--   [ ] The hidden task ID is populated while editing.
--   [ ] The form shows that it is in update mode.
--   [ ] Submitting changes updates the existing task rather than
-    creating a duplicate.
--   [ ] The task's ID remains unchanged after an update.
--   [ ] The updated values appear in the task list and dashboard.
--   [ ] Cancelling an edit does not save the unsent changes.
-
-### Task status and dates
-
--   [ ] A task can be marked completed.
--   [ ] Dashboard totals change when task status changes.
--   [ ] An incomplete task with a past due date is identified as
-    overdue.
--   [ ] A completed task is not counted as overdue.
--   [ ] Date handling is correct across the local timezone.
-
-### Search, filters and persistence
-
--   [ ] Search returns matching tasks.
--   [ ] Status, priority and category filters work.
--   [ ] Multiple filters can be used together.
--   [ ] Clear Filters resets all controls.
--   [ ] The result count matches the displayed tasks.
--   [ ] Tasks remain after a browser refresh.
-
-------------------------------------------------------------------------
-
-## 13. Current scope and limitations
-
-The current project is a front-end application using browser storage.
-
-It does not currently provide:
-
--   User registration or authentication.
--   A shared database or cloud synchronisation.
--   Automatic sharing of tasks between users.
--   Cross-device task access.
--   Guaranteed backup or recovery if browser storage is cleared.
--   Server-side reminders or notifications.
-
-These features would require additional development, such as a backend
-API, database, authentication and a synchronisation strategy.
-
-## 14. Recommended future enhancements
-
-Potential improvements include:
-
-1.  **Cloud storage and accounts:** allow students to sign in and access
-    their tasks on different devices.
-2.  **Task reminders:** notify students about approaching due dates.
-3.  **Calendar view:** show tasks by day, week or month.
-4.  **Task sorting:** sort by due date, priority, category or date
-    created.
-5.  **Data backup:** export and import tasks as JSON or CSV.
-6.  **Accessibility:** improve keyboard navigation, labels, focus states
-    and screen-reader support.
-7.  **Automated tests:** test form validation, date calculations, task
-    updates, filters and storage behaviour.
-
-------------------------------------------------------------------------
-
-## 15. Summary of the main task workflow
-
-``` text
-Application starts
-       |
-       v
-Load tasks from localStorage
-       |
-       v
-Render dashboard and task list
-       |
-       v
-User opens Add Task
-       |
-       v
-Enter task details and submit
-       |
-       v
-Validate form values
-       |
-       +------ Invalid ------> Show error message
-       |
-       v
-Is a task ID present?
-       |
-       +------ No -----------> Create a new task object
-       |                         |
-       |                         v
-       |                      Add object to task array
-       |
-       +------ Yes ----------> Find existing task by ID
-                                 |
-                                 v
-                              Update its fields
-       |
-       v
-Save task array to localStorage
-       |
-       v
-Refresh task list and dashboard
-```
-
-**In short:** HTML provides the structure, CSS makes the interface
-responsive, JavaScript controls the task-management operations, and
-`localStorage` preserves task data in the browser.
