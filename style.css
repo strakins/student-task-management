@@ -54,7 +54,9 @@ main {
 }
 
 .section-description {
-    
+    margin-bottom: 10px;
+    font-size: medium;
+    color: rgb(65, 61, 61);
 }
 .stats-grid {
     display: flex;
@@ -272,9 +274,162 @@ button:focus-visible {
     flex-wrap: wrap; 
 }
 
+.toolbar { 
+    margin-bottom: 1rem; 
+    display: flex;
+    gap: 10px;
+}
+.toolbar .btn { 
+    width: 100%; 
+}
+.result-count { 
+    color: black;
+    margin: 0 0 0.75rem; 
+}
+
+.task-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+}
+
+.task-card {
+  background: rgb(240, 237, 237);
+  border-radius: 12px;
+  box-shadow: 0 5px 12px rgba(10, 14, 21, 0.08);    
+  border-left: 6px solid gray;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.task-card.priority-high { 
+    border-left-color: red; 
+}
+.task-card.priority-medium { 
+    border-left-color: yellow; 
+}
+.task-card.priority-low { 
+    border-left-color: greenyellow; 
+}
+
+.task-card.is-completed 
+.task-title { 
+    text-decoration: line-through; 
+    color: gray; 
+}
+.task-card.is-overdue { 
+    background: #fff6f5; 
+}
+
+.task-title { 
+    margin: 0; 
+    font-size: 1.1rem; 
+    word-break: break-word; 
+}
+.task-description { 
+    margin: 0; 
+    color: gray; 
+    word-break: break-word; 
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.task-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
 
 
 footer {
     text-align: center;
 }
+
+
+/* Form validation */
+
+.form-error {
+    color: #c62828;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Task action buttons */
+
+.task-actions .btn {
+    font-size: 0.85rem;
+    padding: 0.5rem 0.8rem;
+}
+
+.task-actions button[data-action="complete"] {
+    background-color: green;
+}
+
+.task-actions button[data-action="edit"] {
+    background-color: rgb(96, 96, 243);
+}
+
+.task-actions button[data-action="delete"] {
+    background-color: #e24c4c;
+}
+
+/* Task status */
+
+.badge-completed {
+    background: #d5f5e3;
+    color: #1d6f42;
+}
+
+.badge-pending {
+    background: #fcf3cf;
+    color: #7d6608;
+}
+
+.badge-overdue {
+    background: #fadbd8;
+    color: #922b21;
+}
+
+/* Completed tasks */
+
+.task-card.is-completed .task-title {
+    text-decoration: line-through;
+    color: gray;
+}
+
+/* Empty states */
+
+.empty-message {
+    color: gray;
+    padding: 15px 0;
+}
+
+/* Responsive toolbar */
+
+@media (max-width: 800px) {
+
+    .toolbar {
+        flex-direction: column;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .stats-grid {
+        flex-wrap: wrap;
+    }
+
+}
+
 

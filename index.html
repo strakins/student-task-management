@@ -42,21 +42,28 @@
             <div class="dashboard-columns">
                 <section class="recently-added">
                     <h3 id="recent-title">Recently added tasks</h3>
-                    <ul class="recent-list" id="recent-list">
-                        <li><div><div class="recent-title">Sample task</div><div class="recent-meta">Web Development &middot; Due 14 Dec 2026</div></div><span class="badge badge-pending">Pending</span></li>
-                    </ul>
-                    <ul class="recent-list" id="recent-list">
-                        <li><div><div class="recent-title">Sample task</div><div class="recent-meta">Web Development &middot; Due 16 Dec 2026</div></div><span class="badge badge-completed">Done</span></li>
-                    </ul>
                     <p class="empty-message" id="recent-empty" hidden>No tasks yet. Use "Add Task" to create your first one.</p>
                 </section>
 
                 <section class="category">
                     <h3 id="category-title">Tasks by category</h3>
                     <ul class="category-list" id="category-summary">
-                        <li><span>Assignments</span><span class="category-count">1</span></li>
-                        <li><span>Projects</span><span class="category-count">0</span></li>
-                        <li><span>Tasks</span><span class="category-count">3</span></li>
+                        <li>
+                            <span>Assignments</span>
+                            <span class="category-count" data-category="Assignments">0</span>
+                        </li>
+                        <li>
+                            <span>Projects</span>
+                            <span class="category-count" data-category="Projects">0</span>
+                        </li>
+                        <li>
+                            <span>Examinations</span>
+                            <span class="category-count" data-category="Examinations">0</span>
+                        </li>
+                        <li>
+                            <span>Personal activities</span>
+                            <span class="category-count" data-category="Personal activities">0</span>
+                        </li>
                     </ul>
                 </section>
             </div>
@@ -116,13 +123,53 @@
                     <button type="submit" class="btn btn-primary" id="submit-btn">Add Task</button>
                     <button type="button" class="btn btn-secondary" id="cancel-btn" hidden>Cancel editing</button>
                 </div>
-            </form>
-
-            
+            </form>          
         </section>
+
         <section id="all-task" class="view" hidden>
             <h3 class="section-heading">All Tasks</h3>
-            <p>See and Edit All Tasks Created here</p>
+            <p class="section-description">See and Edit All Tasks Created here</p>
+             <div class="panel toolbar">
+                <div class="form-group toolbar-search">
+                    <label for="search-input">Search</label>
+                    <input type="search" id="search-input" placeholder="Search title, course or description">
+                </div>
+                <div class="form-group">
+                    <label for="filter-status">Status</label>
+                    <select id="filter-status">
+                        <option value="all">All</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                        <option value="overdue">Overdue</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="filter-priority">Priority</label>
+                    <select id="filter-priority">
+                        <option value="all">All</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="filter-category">Category</label>
+                    <select id="filter-category">
+                        <option value="all">All</option>
+                        <option value="Assignments">Assignments</option>
+                        <option value="Projects">Projects</option>
+                        <option value="Examinations">Examinations</option>
+                        <option value="Personal activities">Personal activities</option>
+                    </select>
+                </div>
+                <div>
+                    <button type="button" class="btn" id="clear-filters">Clear filters</button>
+                </div>
+            </div>
+
+            <p class="result-count" id="result-count" aria-live="polite"></p>
+            <div class="task-list" id="task-list"></div>
+            <p class="empty-message" id="tasks-empty" hidden>No tasks match your search or filters.</p>
         </section>
     </main>
 
