@@ -45,50 +45,54 @@ const els = {
 };
 
 
-// TASK STORAGE
+const navToggle = document.getElementById("nav-toggle");
+const navMenu = document.getElementById("nav-menu");
+
+// Toggle mobile navigation
+navToggle.addEventListener("click", function() {
+    const isOpen = navMenu.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", String(isOpen));
+});
 
 
-// Retrieve previously saved tasks
+// Close menu after selecting a page
+function closeMobileMenu() {
+    navMenu.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+}
+
+
+
+
 let tasks = [];
 
 try {
     const savedTasks = JSON.parse(
         localStorage.getItem("studentTasks") || "[]"
     );
-
     tasks = Array.isArray(savedTasks) ? savedTasks : [];
-
 } catch (error) {
-
     console.error("Could not load saved tasks:", error);
-
     tasks = [];
-
 }
 
 
-// Save tasks to localStorage
 function saveTasks() {
-
     try {
-
         localStorage.setItem(
             "studentTasks",
             JSON.stringify(tasks)
         );
-
         return true;
-
     } catch (error) {
         console.error("Could not save tasks:", error);
         alert("Unable to save tasks. Check your browser storage.");
         return false;
     }
-
 }
 
 
-//  3. PAGE NAVIGATION  
+//  PAGE NAVIGATION  
 function showView(viewId) {
     const selectedView = document.getElementById(viewId);
     if (!selectedView || !selectedView.classList.contains("view")) {
@@ -114,13 +118,14 @@ function showView(viewId) {
 }
 
 // Navigation event listeners
+
 els.navButtons.forEach((button) => {
     button.addEventListener("click", (event) => {
         event.preventDefault();
         showView(button.dataset.view);
+        closeMobileMenu();
     });
 });
-
 
 // HELPER FUNCTIONS
 function generateTaskId() {
